@@ -67,6 +67,7 @@
                 'wiz.err-custom': 'Tulis prompt dulu di Studio Kustom.',
                 'wiz.err-quota': 'Gagal memproses. Akun Google ini kemungkinan mencapai batas — coba ganti akun Google lalu ulangi.',
                 'wiz.stopped-msg': 'Proses dihentikan. Klik Proses Foto untuk mencoba lagi.',
+                'wiz.retrying': 'Belum ada foto yang jadi, mencoba lagi otomatis ({n}/{max})...',
                 'wiz.partial': '{ok} dari {total} foto berhasil. Sisanya gagal diproses — klik Proses Foto lagi kalau mau tambah.',
                 'wiz.err-blocked': 'Foto ini ditolak filter keamanan Google (bukan karena batas akun). Coba foto lain lalu ulangi.',
                 'int.subtle': 'Halus',
@@ -310,6 +311,7 @@
                 'wiz.err-custom': 'Write a prompt first in Custom Studio.',
                 'wiz.err-quota': 'Generation failed. This Google account may have hit its limit — switch Google accounts and try again.',
                 'wiz.stopped-msg': 'Processing stopped. Click Generate to try again.',
+                'wiz.retrying': 'No photo came out yet, retrying automatically ({n}/{max})...',
                 'wiz.partial': '{ok} of {total} photos succeeded. The rest failed — click Generate again if you want more.',
                 'wiz.err-blocked': 'This photo was blocked by the Google safety filter (not an account limit). Try another photo and generate again.',
                 'int.subtle': 'Subtle',
@@ -1105,6 +1107,7 @@
             }
         }
 
+        function noteRetry(n) { showToast(t('wiz.retrying').replace('{n}', n).replace('{max}', 3)); }
         async function runGeneration(cat, state, $) {
             if (!state.base64) { showToast(t('wiz.err-upload')); return; }
             const prompt = buildPrompt(cat, state);
@@ -1114,6 +1117,8 @@
             state.results = [];
             const run = { base64: state.base64, ratio: state.ratio, presetId: state.presetId };
             RUN_SOURCE[cat.id] = state.base64;
+            const customInput = $('custom-input');
+            customInput.readOnly = true;
             state.running = true;
             const genBtn = $('generate-btn'), stopBtn = $('stop-btn'), grid = $('results-grid');
             genBtn.classList.add('hidden');
@@ -1123,6 +1128,7 @@
             let attempts = 0, success = 0;
             while (attempts < 3 && success === 0 && !state.stopped) {
                 attempts++;
+                if (attempts > 1) noteRetry(attempts);
                 state.blocked = 0;
                 grid.innerHTML = '';
                 for (let i = 1; i <= state.count; i++) {
@@ -1138,6 +1144,7 @@
                 success = state.results.filter(Boolean).length;
             }
             state.running = false;
+            customInput.readOnly = false;
             genBtn.classList.remove('hidden');
             stopBtn.classList.add('hidden');
             if (success === 0 && state.stopped) {
@@ -1160,9 +1167,11 @@
         function initCategory(cat) {
             const $ = (suffix) => document.getElementById(`${cat.id}-${suffix}`);
             const state = { base64: null, presetId: cat.presets[0] ? cat.presets[0].id : null, mode: 'grading', intensity: 'medium', ratio: '3:4', count: 4, removePeople: false, results: [], stopped: false, running: false, ratioPicked: false };
+            const syncPressed = (el) => el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.classList.contains('selected'))));
             const selectRatio = (r) => {
                 state.ratio = r;
                 $('ratio-grid').querySelectorAll('[data-ratio]').forEach(x => x.classList.toggle('selected', x.dataset.ratio === r));
+                syncPressed($('ratio-grid'));
             };
 
             const dropzone = $('dropzone'), input = $('upload-input');
@@ -1213,6 +1222,7 @@
                     if (state.running) { showToast(t('wiz.settings-locked')); return; }
                     apply(b.dataset[attr]);
                     el.querySelectorAll(`[data-${attr}]`).forEach(x => x.classList.toggle('selected', x === b));
+                    syncPressed(el);
                 });
             };
             bindGroup('mode-grid', 'mode', v => { state.mode = v; });
@@ -1221,6 +1231,9 @@
             bindGroup('ratio-grid', 'ratio', v => { state.ratio = v; state.ratioPicked = true; });
             bindGroup('count-grid', 'count', v => { state.count = Number(v); }, true);
             bindGroup('removepeople-grid', 'removepeople', v => { state.removePeople = v === 'on'; });
+            ['mode-grid', 'preset-grid', 'intensity-grid', 'ratio-grid', 'count-grid', 'removepeople-grid'].forEach(id => { const g = $(id); if (g) syncPressed(g); });
+            const customInput = $('custom-input');
+            customInput.addEventListener('click', () => { if (state.running) showToast(t('wiz.settings-locked')); });
 
             $('generate-btn').addEventListener('click', () => runGeneration(cat, state, $));
             $('stop-btn').addEventListener('click', () => { state.stopped = true; if (state.controller) state.controller.abort(); });
