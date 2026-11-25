@@ -40,6 +40,7 @@
         .toggle-sidebar-btn.collapsed { left: 12px; }
         .toggle-sidebar-btn.collapsed i { transform: rotate(180deg); }
         .toggle-sidebar-btn i { transition: transform 0.3s ease; }
+        .toggle-sidebar-btn .fa-bars { display: none; }
         #mobile-topbar {
             display: none; position: fixed; top: 0; left: 0; right: 0; height: 4.5rem; z-index: 998;
             background: var(--bg); border-bottom: 1px solid var(--line);
@@ -170,6 +171,8 @@
             #mobile-topbar { display: flex; }
             .toggle-sidebar-btn { left: 12px; }
             .toggle-sidebar-btn.sidebar-open { left: 292px; }
+            .toggle-sidebar-btn:not(.sidebar-open) .fa-chevron-left { display: none; }
+            .toggle-sidebar-btn:not(.sidebar-open) .fa-bars { display: inline-block; }
         }
         #sidebar-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(4, 8, 18, 0.55); }
         @media (min-width: 1024px) {
