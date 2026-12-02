@@ -34,6 +34,7 @@
                 'wiz.step5': 'Jumlah Hasil',
                 'wiz.upload-hint': 'Klik atau tarik foto ke sini',
                 'wiz.upload-formats': 'JPG · PNG · WEBP · HEIC',
+                'wiz.paste-hint': 'Bisa juga tempel foto: Ctrl+V (Mac: Cmd+V)',
                 'wiz.change-photo': 'Ganti Foto',
                 'wiz.custom-label': 'Prompt Tambahan (opsional)',
                 'wiz.remove-people': 'Hapus Orang Lain',
@@ -278,6 +279,7 @@
                 'wiz.step5': 'Generate Count',
                 'wiz.upload-hint': 'Click or drop a photo here',
                 'wiz.upload-formats': 'JPG · PNG · WEBP · HEIC',
+                'wiz.paste-hint': 'You can also paste a photo: Ctrl+V (Mac: Cmd+V)',
                 'wiz.change-photo': 'Change Photo',
                 'wiz.custom-label': 'Custom Prompt (optional)',
                 'wiz.remove-people': 'Remove Other People',
@@ -709,7 +711,8 @@
 
         let photoFitRatio = '3:4';
         async function fileToBase64Compressed(file) {
-            if (file.type === 'image/heic' || /\.heic$/i.test(file.name)) {
+            const isHeif = /^image\/hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
+            if (isHeif) {
                 file = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 });
                 if (Array.isArray(file)) file = file[0];
             }
@@ -985,6 +988,7 @@
                                     <i class="fas fa-cloud-arrow-up text-3xl mb-2 accent-text"></i>
                                     <p class="text-sm font-medium" data-i18n="wiz.upload-hint"></p>
                                     <p class="text-xs mt-1" style="color:var(--muted)" data-i18n="wiz.upload-formats"></p>
+                                    <p class="text-xs mt-1 hidden lg:block" style="color:var(--muted)" data-i18n="wiz.paste-hint"></p>
                                 </div>
                                 <div id="${cat.id}-upload-loading" class="hidden py-3">
                                     <i class="fas fa-circle-notch spin text-2xl accent-text mb-2"></i>
@@ -1258,6 +1262,20 @@
                 }
             });
         }
+
+        document.addEventListener('paste', (e) => {
+            const item = [...(e.clipboardData ? e.clipboardData.items : [])].find(it => it.kind === 'file' && /^image\//.test(it.type));
+            const panel = document.querySelector('.main-content-panel:not(.hidden)');
+            if (!item || !panel) return;
+            const file = item.getAsFile();
+            const input = document.getElementById(`${panel.id.replace('content-', '')}-upload-input`);
+            if (!file || !input) return;
+            e.preventDefault();
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            input.files = dt.files;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
 
         // === TABS ===
         const sidebar = document.getElementById('sidebar');
