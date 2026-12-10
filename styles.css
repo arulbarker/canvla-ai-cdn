@@ -265,6 +265,9 @@
             font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
         }
         .preview-btn:hover { border-color: var(--accent); color: var(--accent); }
+        #preview-nav { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+        #preview-nav.hidden { display: none; }
+        #preview-counter { min-width: 3.5rem; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
 
         #toast {
             position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%) translateY(20px);

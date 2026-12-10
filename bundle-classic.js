@@ -54,6 +54,8 @@
                 'wiz.count-locked': 'Jumlah foto bisa diganti setelah proses selesai (atau tekan Hentikan Proses dulu).',
                 'wiz.settings-locked': 'Pengaturan terkunci selama proses berjalan supaya hasilnya cocok dengan pilihanmu. Tekan Hentikan Proses dulu kalau mau mengubah.',
                 'wiz.preview': 'Pratinjau',
+                'wiz.preview-prev': 'Foto sebelumnya',
+                'wiz.preview-next': 'Foto berikutnya',
                 'wiz.photo-shared': 'Foto ini otomatis dipakai juga di semua kategori lain',
                 'wiz.ratio-fit': 'Sesuai foto',
                 'wiz.photo-loading': 'Menyiapkan foto...',
@@ -299,6 +301,8 @@
                 'wiz.count-locked': 'You can change the number of photos once the current run finishes (or press Stop Generating first).',
                 'wiz.settings-locked': 'Settings are locked while a run is in progress so the results match what you picked. Press Stop Generating first if you want to change them.',
                 'wiz.preview': 'Preview',
+                'wiz.preview-prev': 'Previous photo',
+                'wiz.preview-next': 'Next photo',
                 'wiz.photo-shared': 'This photo is automatically used in every other category too',
                 'wiz.ratio-fit': 'Matches photo',
                 'wiz.photo-loading': 'Preparing photo...',
@@ -796,6 +800,20 @@
         const RUN_SOURCE = {};
         let previewSource = null;
         let previewReturnFocus = null;
+        let previewItems = [], previewPos = 0;
+        const previewNav = document.getElementById('preview-nav');
+        const previewCounter = document.getElementById('preview-counter');
+        function showPreviewAt(i) {
+            const n = previewItems.length;
+            previewNav.classList.toggle('hidden', n < 2);
+            if (!n) return;
+            previewPos = (i + n) % n;
+            const it = previewItems[previewPos];
+            previewCounter.textContent = `${previewPos + 1} / ${n}`;
+            previewImg.src = `data:image/png;base64,${it.dataset.base64}`;
+            previewDownload.dataset.base64 = it.dataset.base64;
+            previewDownload.dataset.filename = it.dataset.filename;
+        }
         function setComparePos(v) {
             const pos = Math.max(0, Math.min(100, Number(v)));
             previewBefore.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
@@ -807,7 +825,7 @@
             compareRange.classList.toggle('hidden', !on);
             compareToggle.classList.toggle('active', on);
         }
-        function openPreview(b64, filename, catId, compare) {
+        function openPreview(b64, filename, catId, compare, items, pos) {
             previewImg.src = `data:image/png;base64,${b64}`;
             previewDownload.dataset.base64 = b64;
             previewDownload.dataset.filename = filename;
@@ -817,6 +835,8 @@
             baDownload.classList.toggle('hidden', !previewSource);
             setComparePos(50);
             setCompare(!!(compare && previewSource));
+            previewItems = items || [];
+            showPreviewAt(pos || 0);
             previewReturnFocus = document.activeElement;
             previewModal.classList.remove('hidden');
             document.getElementById('preview-close').focus();
@@ -826,6 +846,7 @@
             previewModal.classList.add('hidden');
             previewImg.src = '';
             previewBefore.src = '';
+            previewItems = [];
             if (previewReturnFocus && previewReturnFocus.isConnected) previewReturnFocus.focus();
             previewReturnFocus = null;
         }
@@ -885,11 +906,22 @@
             if (!btn) return;
             e.preventDefault();
             const src = btn.dataset.base64 ? btn : btn.parentElement.querySelector('[data-base64]');
-            openPreview(src.dataset.base64, src.dataset.filename, btn.dataset.cat, btn.dataset.action === 'compare');
+            const grid = btn.closest('[id$="-results-grid"]');
+            const items = grid ? [...grid.querySelectorAll('img[data-action="preview"]')] : [];
+            const card = btn.closest('[id*="-card-"]');
+            const pos = Math.max(0, items.findIndex(img => img.closest('[id*="-card-"]') === card));
+            openPreview(src.dataset.base64, src.dataset.filename, btn.dataset.cat, btn.dataset.action === 'compare', items, pos);
         }, true);
         document.getElementById('preview-close').addEventListener('click', closePreview);
         previewModal.addEventListener('click', (e) => { if (e.target === previewModal) closePreview(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePreview(); });
+        document.getElementById('preview-prev').addEventListener('click', () => showPreviewAt(previewPos - 1));
+        document.getElementById('preview-next').addEventListener('click', () => showPreviewAt(previewPos + 1));
+        document.addEventListener('keydown', (e) => {
+            if (previewModal.classList.contains('hidden') || previewItems.length < 2 || e.target === compareRange) return;
+            if (e.key === 'ArrowLeft') { e.preventDefault(); showPreviewAt(previewPos - 1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); showPreviewAt(previewPos + 1); }
+        });
 
         // === BUILDERS ===
         const RATIOS = ['1:1', '3:4', '4:3', '4:5', '5:4', '2:3', '3:2', '9:16', '16:9', '21:9'];

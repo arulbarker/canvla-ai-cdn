@@ -94,6 +94,11 @@
             <span class="cmp-label" style="right:0.6rem" data-i18n="cmp.after">Sesudah</span>
         </div>
         <input type="range" id="compare-range" class="hidden" min="0" max="100" value="50" data-i18n-aria="cmp.compare" aria-label="Bandingkan">
+        <div id="preview-nav" class="hidden">
+            <button type="button" id="preview-prev" class="preview-btn" data-i18n-title="wiz.preview-prev" data-i18n-aria="wiz.preview-prev" title="Foto sebelumnya" aria-label="Foto sebelumnya"><i class="fas fa-chevron-left"></i></button>
+            <span id="preview-counter" aria-live="polite"></span>
+            <button type="button" id="preview-next" class="preview-btn" data-i18n-title="wiz.preview-next" data-i18n-aria="wiz.preview-next" title="Foto berikutnya" aria-label="Foto berikutnya"><i class="fas fa-chevron-right"></i></button>
+        </div>
         <div class="flex flex-wrap items-center justify-center gap-2">
             <button type="button" id="preview-compare-toggle" class="preview-btn hidden"><i class="fas fa-table-columns"></i><span data-i18n="cmp.compare">Bandingkan</span></button>
             <button id="preview-download" data-action="download" data-base64="" data-filename="" class="download-btn"><i class="fas fa-download"></i><span data-i18n="wiz.download">Unduh</span></button>
