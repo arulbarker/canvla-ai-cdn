@@ -1273,24 +1273,31 @@
 
             $('generate-btn').addEventListener('click', () => runGeneration(cat, state, $));
             $('stop-btn').addEventListener('click', () => { state.stopped = true; if (state.controller) state.controller.abort(); });
-            $('download-all-btn').addEventListener('click', async () => {
-                const items = state.results.filter(Boolean);
-                if (window.__isIOS && window.__isIOS()) {
-                    const files = [];
+            $('download-all-btn').addEventListener('click', async (e) => {
+                const dlBtn = e.currentTarget;
+                if (dlBtn.disabled) return;
+                dlBtn.disabled = true;
+                try {
+                    const items = state.results.filter(Boolean);
+                    if (window.__isIOS && window.__isIOS()) {
+                        const files = [];
+                        for (const item of items) {
+                            const blob = await (await fetch(`data:image/png;base64,${item.base64}`)).blob();
+                            try { files.push(new File([blob], item.filename, { type: blob.type || 'image/png' })); } catch (e) {}
+                        }
+                        if (files.length && navigator.canShare && navigator.canShare({ files })) {
+                            try { await navigator.share({ files, title: 'Canvla AI' }); return; }
+                            catch (err) { if (err && err.name === 'AbortError') return; }
+                        }
+                        for (const item of items) await window.downloadDataURI(`data:image/png;base64,${item.base64}`, item.filename);
+                        return;
+                    }
                     for (const item of items) {
-                        const blob = await (await fetch(`data:image/png;base64,${item.base64}`)).blob();
-                        try { files.push(new File([blob], item.filename, { type: blob.type || 'image/png' })); } catch (e) {}
+                        await window.downloadDataURI(`data:image/png;base64,${item.base64}`, item.filename);
+                        await new Promise(r => setTimeout(r, 300));
                     }
-                    if (files.length && navigator.canShare && navigator.canShare({ files })) {
-                        try { await navigator.share({ files, title: 'Canvla AI' }); return; }
-                        catch (err) { if (err && err.name === 'AbortError') return; }
-                    }
-                    for (const item of items) await window.downloadDataURI(`data:image/png;base64,${item.base64}`, item.filename);
-                    return;
-                }
-                for (const item of items) {
-                    await window.downloadDataURI(`data:image/png;base64,${item.base64}`, item.filename);
-                    await new Promise(r => setTimeout(r, 300));
+                } finally {
+                    dlBtn.disabled = false;
                 }
             });
         }
@@ -1319,6 +1326,7 @@
             sidebar.classList.remove('open');
             toggleBtn.classList.remove('sidebar-open');
             backdrop.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
         }
         function switchTab(tab) {
             document.querySelectorAll('.main-content-panel').forEach(p => p.classList.add('hidden'));
@@ -1340,10 +1348,19 @@
                 sidebar.classList.toggle('open');
                 toggleBtn.classList.toggle('sidebar-open', sidebar.classList.contains('open'));
                 backdrop.classList.toggle('hidden', !sidebar.classList.contains('open'));
+                toggleBtn.setAttribute('aria-expanded', String(sidebar.classList.contains('open')));
             } else {
                 sidebar.classList.toggle('collapsed');
                 document.getElementById('main-panels').classList.toggle('expanded', sidebar.classList.contains('collapsed'));
                 toggleBtn.classList.toggle('collapsed', sidebar.classList.contains('collapsed'));
+                toggleBtn.setAttribute('aria-expanded', String(!sidebar.classList.contains('collapsed')));
+            }
+        });
+        toggleBtn.setAttribute('aria-expanded', String(!isMobile()));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMobile() && sidebar.classList.contains('open') && previewModal.classList.contains('hidden')) {
+                closeMobileSidebar();
+                toggleBtn.focus();
             }
         });
 

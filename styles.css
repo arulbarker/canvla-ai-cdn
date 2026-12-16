@@ -152,6 +152,7 @@
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: #1a1206; font-size: 0.8rem; font-weight: 700; cursor: pointer;
         }
+        .download-btn:disabled { opacity: 0.55; cursor: wait; }
         textarea, input[type="text"] {
             background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
             border-radius: 0.65rem; width: 100%; padding: 0.8rem; font-size: 0.9rem;
