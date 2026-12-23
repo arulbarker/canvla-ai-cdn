@@ -115,6 +115,8 @@
                 'cat.flash-retro.desc': 'Gaya flash kamera saku & retro: Y2K, paparazzi, Polaroid, dll — subjek tetap asli',
                 'cat.senja-dusk.name': 'Senja Dusk',
                 'cat.senja-dusk.desc': 'Ubah langit foto jadi senja — gradient emas, pink, lavender, biru; langit lebih gelap tapi subjek tetap terang',
+                'cat.tahun-baru.name': 'Tahun Baru',
+                'cat.tahun-baru.desc': 'Ubah foto jadi suasana tahun baru: kembang api, pesta countdown, bokeh emas, fajar pertama — subjek tetap asli',
                 'wiz.step-extra': 'Prompt Tambahan (Opsional)',
                 'cat.custom.name': 'Studio Kustom',
                 'cat.custom.desc': 'Tulis prompt color grading sendiri',
@@ -229,6 +231,11 @@
                 'preset.iphone-flash': 'iPhone Flash',
                 'preset.polaroid-flash': 'Polaroid Flash',
                 'preset.party-2000s': '2000s Party Flash',
+                'preset.ny-fireworks': 'Kembang Api Malam',
+                'preset.ny-countdown-party': 'Pesta Countdown',
+                'preset.ny-gold-bokeh': 'Bokeh Emas Glamor',
+                'preset.ny-sparkler': 'Kembang Api Tangan',
+                'preset.ny-first-sunrise': 'Fajar Tahun Baru',
                 'ratio.1:1': 'Kotak',
                 'ratio.3:4': 'Potret',
                 'ratio.4:3': 'Klasik',
@@ -362,6 +369,8 @@
                 'cat.flash-retro.desc': 'Point-and-shoot & retro flash looks: Y2K, paparazzi, Polaroid, and more — subject stays intact',
                 'cat.senja-dusk.name': 'Dusk Sky',
                 'cat.senja-dusk.desc': 'Turn any photo sky into dusk — golden, pink, lavender, blue gradient; darker sky but subject stays lit',
+                'cat.tahun-baru.name': 'New Year',
+                'cat.tahun-baru.desc': 'Give any photo a New Year mood: fireworks, countdown party, gold bokeh, first sunrise — subject stays intact',
                 'wiz.step-extra': 'Additional Prompt (Optional)',
                 'cat.custom.name': 'Custom Studio',
                 'cat.custom.desc': 'Write your own grading prompt',
@@ -476,6 +485,11 @@
                 'preset.iphone-flash': 'iPhone Flash',
                 'preset.polaroid-flash': 'Polaroid Flash',
                 'preset.party-2000s': '2000s Party Flash',
+                'preset.ny-fireworks': 'Midnight Fireworks',
+                'preset.ny-countdown-party': 'Countdown Party',
+                'preset.ny-gold-bokeh': 'Glamour Gold Bokeh',
+                'preset.ny-sparkler': 'Sparkler Glow',
+                'preset.ny-first-sunrise': 'First Sunrise',
                 'ratio.1:1': 'Square',
                 'ratio.3:4': 'Portrait',
                 'ratio.4:3': 'Classic',
@@ -697,6 +711,13 @@
             ]},
             { id: 'senja-dusk', fa: 'fa-cloud-sun', editorNative: true, isNew: true, presets: [
                 { id: 'senja-dusk', name: 'Senja Dusk', isNew: true, prompt: `Use the uploaded photo as the exact base and content reference. Keep every person, face, identity, pose, clothing, object, composition, camera angle, perspective, and framing exactly identical to the source photo — do NOT add, remove, move, replace, or invent any physical object or person. Only transform the sky, atmosphere, and lighting. Turn the sky into ultra-realistic clouds at dusk with no visible sun, just a natural sky gradient from golden yellow and soft orange on the horizon to pink, lavender, and deep blue overhead. Keep the sky about 20% darker while keeping the people and foreground well-lit with natural lighting and realistic detail. Add soft atmospheric haze, cinematic HDR, smooth tonal transitions, rich natural green tones where vegetation exists, subtle light blooms, DSLR quality, premium landscape photography, 8K, fully photorealistic and natural without any AI-generated look.` }
+            ]},
+            { id: 'tahun-baru', fa: 'fa-champagne-glasses', editorNative: true, isNew: true, presets: [
+                { id: 'ny-fireworks', name: 'Midnight Fireworks', isNew: true, prompt: `Use the uploaded photo as the exact base. Preserve every person's identity, face, expression, hair, pose, body proportions, and clothing exactly, and keep the composition, camera angle, and framing unchanged. Do not add or remove people in the foreground. Turn the scene into New Year's midnight: change the sky to a deep clear night sky filled with several large realistic fireworks bursting at different distances and heights in gold, white, soft red, and blue, with fine spark trails and thin drifting smoke lit from within. If no sky is visible, show the fireworks softly out of focus through existing windows or openings, or as colored light glow on the background. Relight the whole scene to match the night, keeping the subject clearly visible with gentle warm and colored firework light on the face, hair edges, and shoulders, and add matching reflections on water, glass, or wet ground only where such surfaces already exist. Keep skin tones natural and the result fully photorealistic, like a real photograph taken on New Year's Eve with a full-frame camera. No text, numbers, logos, or watermarks anywhere. No plastic skin, no oversaturation, no AI-generated look.` },
+                { id: 'ny-countdown-party', name: 'Countdown Party', isNew: true, prompt: `Use the uploaded photo as the exact base. Preserve every person's identity, face, expression, hair, pose, body proportions, and clothing exactly, and keep the composition, camera angle, and framing unchanged. Do not add or remove people in the foreground. Turn the setting into a lively New Year countdown party at night: gold and silver confetti and thin streamers falling through the air at varied depths, some sharp and some blurred by motion, warm string lights and a softly blurred celebrating crowd far in the background. Keep confetti away from the eyes, nose, and mouth. Relight the subject with warm party light from the front and subtle magenta and blue rim light from behind, with believable shadows and a joyful candid event-photography mood. Keep skin tones natural and the result fully photorealistic, like a real photograph taken on New Year's Eve with a full-frame camera. No text, numbers, logos, or watermarks anywhere. No plastic skin, no oversaturation, no AI-generated look.` },
+                { id: 'ny-gold-bokeh', name: 'Glamour Gold Bokeh', isNew: true, prompt: `Use the uploaded photo as the exact base. Preserve every person's identity, face, expression, hair, pose, body proportions, and clothing exactly, and keep the composition, camera angle, and framing unchanged. Do not add or remove people in the foreground. Transform the background into an elegant black and gold New Year gala atmosphere: deep dark tones filled with large creamy round golden bokeh lights and a few fine floating gold glitter particles, while keeping the basic shape of the original setting. Light the subject with soft flattering warm key light and a delicate golden rim light on hair and shoulders. Use shallow 85mm depth of field, rich blacks, champagne highlights, and a luxurious editorial portrait mood. Keep skin tones natural and the result fully photorealistic, like a real photograph taken on New Year's Eve with a full-frame camera. No text, numbers, logos, or watermarks anywhere. No plastic skin, no oversaturation, no AI-generated look.` },
+                { id: 'ny-sparkler', name: 'Sparkler Glow', isNew: true, prompt: `Use the uploaded photo as the exact base. Preserve every person's identity, face, expression, hair, pose, body proportions, and clothing exactly, and keep the composition, camera angle, and framing unchanged. Do not add or remove people in the foreground. Turn the scene into an intimate New Year's Eve night lit by handheld sparklers. If a hand in the photo is already visible and free, place one realistic burning sparkler in it without changing the hand pose or the fingers. Otherwise show burning sparklers softly blurred in the near foreground at the edge of the frame, without adding any new hands. Render bright white-gold cores with crisp branching sparks, short natural light trails, and a little smoke. Let the warm sparkler light fall naturally on the face and clothing with soft shadows, against a dark blue night background with small blurred lights. Keep sparks away from the face. Keep skin tones natural and the result fully photorealistic, like a real photograph taken on New Year's Eve with a full-frame camera. No text, numbers, logos, or watermarks anywhere. No plastic skin, no oversaturation, no AI-generated look.` },
+                { id: 'ny-first-sunrise', name: 'First Sunrise', isNew: true, prompt: `Use the uploaded photo as the exact base. Preserve every person's identity, face, expression, hair, pose, body proportions, and clothing exactly, and keep the composition, camera angle, and framing unchanged. Do not add or remove people in the foreground. Turn the scene into the first sunrise of the new year: a clear dawn sky with the sun just above the horizon, a smooth gradient from glowing gold and peach to soft pink and pale blue, thin luminous clouds, and light morning mist in the distance. If no sky is visible, let the sunrise light enter through existing windows or openings. Relight the subject with gentle warm low sunlight and a soft golden rim, keep the face clearly lit, and create a calm, hopeful, fresh-start mood with clean colors and natural contrast. Keep skin tones natural and the result fully photorealistic, like a real photograph taken at dawn with a full-frame camera. No text, numbers, logos, or watermarks anywhere. No plastic skin, no oversaturation, no AI-generated look.` }
             ]},
             { id: 'custom', fa: 'fa-pen-ruler', presets: [] }
         ];
